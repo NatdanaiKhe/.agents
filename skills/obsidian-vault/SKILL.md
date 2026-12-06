@@ -7,7 +7,13 @@ description: Search, create, and manage notes in the Obsidian vault with wikilin
 
 ## Vault location
 
-`/mnt/d/Obsidian Vault/AI Research/`
+Resolve the vault path in this order so the skill works across Windows, macOS, Linux, and WSL:
+1. Environment variable `OBSIDIAN_VAULT` (if set and the directory exists)
+2. OS-specific defaults:
+   - Windows: `D:\Obsidian Vault\AI Research\` or `$HOME\Obsidian Vault\AI Research\`
+   - macOS / Linux: `~/Obsidian Vault/AI Research/`
+   - WSL: `/mnt/d/Obsidian Vault/AI Research/`
+3. If none exist, ask the user for the vault path before running searches or creating notes.
 
 Mostly flat at root level.
 
@@ -27,15 +33,15 @@ Mostly flat at root level.
 
 ### Search for notes
 
+Use the agent's file/search tools (or `rg` / PowerShell `Get-ChildItem` / `find`) against the resolved `$VAULT_PATH`:
+
 ```bash
-# Search by filename
-find "/mnt/d/Obsidian Vault/AI Research/" -name "*.md" | grep -i "keyword"
+# Search by filename (POSIX / Git Bash)
+find "$VAULT_PATH" -name "*.md" | grep -i "keyword"
 
-# Search by content
-grep -rl "keyword" "/mnt/d/Obsidian Vault/AI Research/" --include="*.md"
+# Search by content (cross-platform with ripgrep)
+rg -l "keyword" "$VAULT_PATH" --glob "*.md"
 ```
-
-Or use Grep/Glob tools directly on the vault path.
 
 ### Create a new note
 
@@ -46,14 +52,14 @@ Or use Grep/Glob tools directly on the vault path.
 
 ### Find related notes
 
-Search for `[[Note Title]]` across the vault to find backlinks:
+Search for `[[Note Title]]` across `$VAULT_PATH` to find backlinks:
 
 ```bash
-grep -rl "\\[\\[Note Title\\]\\]" "/mnt/d/Obsidian Vault/AI Research/"
+rg -l "\[\[Note Title\]\]" "$VAULT_PATH"
 ```
 
 ### Find index notes
 
 ```bash
-find "/mnt/d/Obsidian Vault/AI Research/" -name "*Index*"
+rg --files "$VAULT_PATH" -g "*Index*"
 ```
