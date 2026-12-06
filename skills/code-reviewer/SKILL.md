@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Comprehensive code review skill for TypeScript, JavaScript, Python, Swift, Kotlin, Go. Includes automated code analysis, best practice checking, security scanning, and review checklist generation. Use when reviewing pull requests, providing code feedback, identifying issues, or ensuring code quality standards.
+description: Comprehensive code review skill for TypeScript, JavaScript, Python, Swift, Kotlin, Go — combining automated analysis/checklists/security scanning with outsider-perspective end-to-end review (questioning intent, tracing real code paths, verifying claims). Use when reviewing PRs, diffs, plans, design docs, or auditing code quality.
 ---
 
 # Code Reviewer
@@ -9,7 +9,15 @@ Complete toolkit for code reviewer with modern tools and best practices.
 
 ## Quick Start
 
-### Main Capabilities
+### Mode 1: Outsider / End-to-End Review (PRs, Diffs, Plans, Design Docs)
+
+For any PR, diff, plan, or design review, run the **Scrutinize** pass from [scrutinize.md](./references/scrutinize.md) first:
+1. **Intent** — State the goal in one sentence; check if a simpler/smaller/existing alternative solves it.
+2. **Trace** — Walk the actual end-to-end code path beyond the diff (entry → call sites → branches → state → side effects).
+3. **Verify** — Confirm claims against the traced path, edge cases, silent side effects, and test coverage.
+4. **Report** — Order findings by severity (`blocker → major → nit`) with `file:line` evidence and close with a one-line verdict (`ship` / `fix-then-ship` / `rework` / `reject`).
+
+### Mode 2: Automated Analysis & Checklists
 
 This skill provides three core capabilities through automated scripts:
 
@@ -72,6 +80,10 @@ python scripts/review_report_generator.py [arguments] [options]
 ```
 
 ## Reference Documentation
+
+### Scrutinize (End-to-End Review)
+
+Outsider-perspective review protocol available in `references/scrutinize.md`.
 
 ### Code Review Checklist
 
