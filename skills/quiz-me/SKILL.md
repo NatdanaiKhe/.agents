@@ -42,7 +42,7 @@ Every question needs a 1–2 sentence explanation of the correct answer, shown a
 
 ## Step 4: Build the HTML artifact
 
-Build a single self-contained HTML file (inline `<style>` and `<script>`, no external dependencies) and save it with `create_file` to `/mnt/user-data/outputs/` so it renders as an artifact. Then call `present_files`.
+Build a single self-contained HTML file (inline `<style>` and `<script>`, no external dependencies) and save it with `write_file` to `<Artifact Directory Path>/scratch/quiz.html` (or another user-requested path) and share a clickable `file:///` link to it.
 
 Requirements for the HTML:
 

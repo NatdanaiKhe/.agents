@@ -1,4 +1,5 @@
 ---
+name: generate-tests
 allowed-tools: Read, Write, Edit, Bash
 argument-hint: "[file-path] | [component-name]"
 description: Generate a complete test file for a specified source file or component. Use when the user explicitly asks to write, create, or generate tests for a specific file.
@@ -10,10 +11,11 @@ Generate comprehensive test suite for: $ARGUMENTS
 
 ## Current Testing Setup
 
-- Test framework: !`cat package.json 2>/dev/null | grep -E '"jest"|"vitest"|"mocha"|"jasmine"' | head -3 || cat jest.config.* vitest.config.* 2>/dev/null | head -5 || echo "Framework not detected"`
-- Existing tests: !`find . -name "*.test.*" -o -name "*.spec.*" | head -5`
-- Test coverage: !`npm run test:coverage 2>/dev/null || echo "No coverage script"`
-- Target: if $ARGUMENTS is a file path, read it with @$ARGUMENTS; if it is a component name, search for it with Grep before writing tests
+Before writing tests, inspect the workspace using `read_file` and `run_command`:
+- Test framework: read `package.json` or test config (`jest.config.*`, `vitest.config.*`, `pytest.ini`, `go.mod`, etc.)
+- Existing tests: locate `*.test.*`, `*.spec.*`, or `*_test.go` files (e.g. `Get-ChildItem -Recurse -Include *.test.*,*.spec.*` on Windows)
+- Test coverage: check `package.json` scripts for `test:coverage` if applicable
+- Target: if `$ARGUMENTS` is a file path, read it with `read_file`; if it is a component name, search for it with `rg` before writing tests
 
 ## Test Generation Framework
 
